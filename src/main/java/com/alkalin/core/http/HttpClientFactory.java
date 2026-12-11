@@ -5,6 +5,8 @@ import com.alkalin.config.FrameworkConfig;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
 
+import java.time.Duration;
+
 /**
  * Creates configured HTTP request specifications for API clients.
  */
@@ -30,13 +32,15 @@ public class HttpClientFactory {
                         io.restassured.config.RestAssuredConfig.config()
                                 .httpClient(
                                         io.restassured.config.HttpClientConfig.httpClientConfig()
-                                                .setParam(
-                                                        "http.connection.timeout",
-                                                        frameworkConfig.getConnectionTimeout()
+                                                .connectTimeout(
+                                                        Duration.ofMillis(
+                                                                frameworkConfig.getConnectionTimeout()
+                                                        )
                                                 )
-                                                .setParam(
-                                                        "http.socket.timeout",
-                                                        frameworkConfig.getResponseTimeout()
+                                                .readTimeout(
+                                                        Duration.ofMillis(
+                                                                frameworkConfig.getResponseTimeout()
+                                                        )
                                                 )
                                 )
                 )
