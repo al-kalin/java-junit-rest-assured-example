@@ -1,0 +1,1 @@
+# java-junit-rest-assured-example
